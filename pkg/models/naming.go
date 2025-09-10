@@ -22,5 +22,5 @@ const (
 )
 
 var (
-	WheelsTopicsRegexp = regexp.MustCompile(`_timewheel\.wheel\.(\d+)([mhd])\.data\.(\d+)`)
+	WheelsTopicsRegexp = regexp.MustCompile(`_timewheel\.wheel\.(\d+)([smhd])\.data\.(\d+)`)
 )
