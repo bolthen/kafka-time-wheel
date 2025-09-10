@@ -33,7 +33,7 @@ func NewTargetMapper(topology *wheeltopology.Provider, clock wheelmsg.Clock, log
 	}
 }
 
-func (m *TargetMapper) Map(f *etl.Flow, message *kafka.Message) (*kafka.Message, error) {
+func (m *TargetMapper) Map(_ *etl.Flow, message *kafka.Message) (*kafka.Message, error) {
 	wheels, _ := m.topology.OrderedDesc()
 
 	headers := parseHeaders(message.Headers)

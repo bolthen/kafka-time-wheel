@@ -329,13 +329,3 @@ func TestMergeHeaders(t *testing.T) {
 }
 
 func Must[T any](t T, _ error) T { return t }
-
-func getTargetTopic(headers []kafka.Header) string {
-	for _, h := range headers {
-		if h.Key == TargetTopicHeader {
-			return string(h.Value)
-		}
-	}
-
-	return ""
-}

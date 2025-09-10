@@ -21,10 +21,6 @@ import (
 	"go.uber.org/zap"
 )
 
-var (
-	ErrTaskListenFinished = errors.New("WheelTicker task listening finished")
-)
-
 type WheelTicker struct {
 	dynamicConsumer *management.DynamicConsumer
 	absorber        *steps.WheelAbsorber
