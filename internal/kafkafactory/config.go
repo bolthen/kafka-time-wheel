@@ -12,11 +12,12 @@ const (
 
 func DataConsumerConfig(hosts, username, password string) *kafka.ConfigMap {
 	return enrichAuthIfNeeded(&kafka.ConfigMap{
-		"bootstrap.servers":    hosts,
-		"group.id":             groupId,
-		"auto.offset.reset":    "earliest",
-		"enable.auto.commit":   false,
-		"enable.partition.eof": true,
+		"bootstrap.servers":             hosts,
+		"group.id":                      groupId,
+		"auto.offset.reset":             "earliest",
+		"enable.auto.commit":            false,
+		"enable.partition.eof":          true,
+		"partition.assignment.strategy": "roundrobin", // cooperative-sticky,roundrobin,range
 	}, username, password)
 }
 

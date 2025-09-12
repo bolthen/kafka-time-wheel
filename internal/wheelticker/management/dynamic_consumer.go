@@ -57,11 +57,18 @@ func pauseOnRebalance(c *kafka.Consumer, e kafka.Event, log *zap.Logger) error {
 	switch ev := e.(type) {
 	case kafka.AssignedPartitions:
 		if err := c.Assign(ev.Partitions); err != nil {
+			log.Error(
+				"Failed to assign partitions",
+				zap.Error(err),
+				zap.Any("partitions", ev.Partitions))
 			return err
 		}
 
 		if err := c.Pause(ev.Partitions); err != nil {
-			return fmt.Errorf("failed to pause partitions: %w", err)
+			log.Error("Failed to pause partitions",
+				zap.Error(err),
+				zap.Any("partitions", ev.Partitions))
+			return err
 		}
 
 		log.Info(e.String())
