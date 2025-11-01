@@ -18,8 +18,10 @@ import (
 	"go.uber.org/zap"
 )
 
-var fetchBackoff = retry.WithMaxRetries(10, retry.WithMaxDuration(5*time.Second,
-	retry.WithJitterPercent(15, retry.NewFibonacci(500*time.Millisecond))))
+var fetchBackoff = retry.WithMaxRetries(10,
+	retry.WithMaxDuration(10*time.Second,
+		retry.WithJitterPercent(15,
+			retry.NewFibonacci(500*time.Millisecond))))
 
 type Provider struct {
 	admin      *kafka.AdminClient
